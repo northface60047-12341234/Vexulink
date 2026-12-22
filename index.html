@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vexulink</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22Vexulink%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22%232a3cff%22%2F%3E%3Cg%20fill%3D%22none%22%20stroke-width%3D%225.5%22%20stroke-linecap%3D%22round%22%3E%3Crect%20x%3D%22-7%22%20y%3D%22-15%22%20width%3D%2214%22%20height%3D%2230%22%20rx%3D%227%22%20transform%3D%22translate%2824%2032%29%20rotate%28-24%29%22%20stroke%3D%22%23ffffff%22%2F%3E%3Crect%20x%3D%22-7%22%20y%3D%22-15%22%20width%3D%2214%22%20height%3D%2230%22%20rx%3D%227%22%20transform%3D%22translate%2840%2032%29%20rotate%2824%29%22%20stroke%3D%22%23ffd23f%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>
+:root{--cob:#2a3cff;--paper:#f1f3ff;--panel:#fff;--ink:#101528;--mut:#5a6283;--line:#dfe3f7;--yel:#ffd23f;--bad:#e5384f;--warn:#f59e0b;--ok:#12a679}
+@media(prefers-color-scheme:dark){:root{--paper:#0d1124;--panel:#161c38;--ink:#eef0ff;--mut:#9aa3d0;--line:#262e55}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Avenir Next","Segoe UI",system-ui,sans-serif}
+header{background:var(--cob);color:#fff;padding:44px 18px 96px}
+.w{max-width:1154px;margin:0 auto}
+.brand{font-weight:800;letter-spacing:-.01em;margin:0 0 28px;display:flex;align-items:center;gap:10px}
+.brand i{width:26px;height:26px;border-radius:8px 8px 14px 14px;background:var(--yel);display:inline-block}
+h1{font-size:clamp(38px,8vw,68px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 14px}
+header p{margin:0 0 26px;max-width:520px;opacity:.88;font-size:18px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{font:inherit;font-weight:700;color:#fff;background:transparent;border:2px solid rgba(255,255,255,.45);border-radius:99px;padding:8px 18px;cursor:pointer}
+nav button.on{background:var(--yel);border-color:var(--yel);color:#101528}
+main{margin-top:-56px;padding:0 14px 60px}
+.card{background:var(--panel);border-radius:22px;padding:26px;box-shadow:0 12px 40px rgba(16,21,40,.18)}
+section{display:none}section.on{display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input,textarea{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+input[type=text],input[type=password],input:not([type]){flex:1;min-width:200px;font-size:18px}
+textarea{width:100%;min-height:170px;font:13px/1.5 ui-monospace,Menlo,monospace}
+.go{background:var(--cob);color:#fff;border:0;border-radius:14px;padding:14px 26px;font:inherit;font-weight:800;cursor:pointer}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input:focus{border-color:var(--cob)}
+.hint{color:var(--mut);font-size:14px;margin:10px 0 0}
+.top{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.ring{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--c) var(--p),var(--line) 0)}
+.ring>div{width:118px;height:118px;border-radius:50%;background:var(--panel);display:grid;place-content:center;text-align:center}
+.ring b{font-size:38px;line-height:1;font-weight:800}.ring small{color:var(--mut);font-size:12px}
+.verdict{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0 0 4px}
+.dangerous,.bad{--c:var(--bad);color:var(--bad)}.suspicious,.warn{--c:var(--warn);color:var(--warn)}.safe,.good{--c:var(--ok);color:var(--ok)}.unknown,.skipped,.error,.manual,.mut{--c:var(--mut);color:var(--mut)}
+.malicious{color:var(--bad)}.clean{color:var(--ok)}
+.tags span{display:inline-block;background:var(--paper);border-radius:99px;padding:2px 12px;margin:6px 6px 0 0;font-size:13px;font-weight:600}
+h3{margin:28px 0 10px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.tile{background:var(--paper);border-radius:12px;padding:12px 14px;border-left:5px solid var(--c,var(--line))}
+.tile b{display:block}.tile small{color:var(--mut);display:block;margin-top:2px}.tile a{color:var(--cob);font-weight:700}
+@media(prefers-color-scheme:dark){.tile a{color:var(--yel)}}
+.segs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
+.segs i{height:12px;border-radius:6px;background:var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.stats div{background:var(--paper);border-radius:12px;padding:12px 16px}
+.stats b{display:block;font-size:30px;line-height:1.1;font-weight:800}.stats small{color:var(--mut)}
+.scroll{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600}
+.pill{display:inline-block;background:var(--warn);color:#101528;border-radius:99px;padding:1px 10px;margin:0 4px 4px 0;font-size:12px;font-weight:700}
+@property --p{syntax:'<percentage>';inherits:false;initial-value:0%}
+header{position:relative;overflow:hidden}
+header .w{position:relative}
+header::after{content:'';position:absolute;right:-140px;top:-110px;width:540px;height:540px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 38px,rgba(255,255,255,.13) 38px 40px);pointer-events:none}
+.ring{transition:--p 1.1s cubic-bezier(.2,.8,.2,1)}
+.tile{animation:pop .4s both}
+.pend{--c:var(--line)}.pend small{animation:pulse .9s infinite alternate}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+@keyframes pulse{to{opacity:.35}}
+.ghost{font:inherit;font-weight:700;color:var(--ink);background:transparent;border:2px solid var(--line);border-radius:14px;padding:12px 18px;cursor:pointer}
+.ghost:hover{border-color:var(--cob)}
+.chips{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--mut);font-size:14px}
+.chips button{font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--paper);border:0;border-radius:99px;padding:4px 14px;cursor:pointer}
+.chips button:hover{background:var(--yel);color:#101528}
+.bar2{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}
+textarea.drag{border-color:var(--cob)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{position:relative;z-index:1}
+.stats4{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.stats4 div{background:var(--paper);border-radius:12px;padding:12px 14px}
+.stats4 b{display:block;font-size:26px;font-weight:800;line-height:1.1}.stats4 small{color:var(--mut)}
+.rtabs{display:flex;gap:6px;margin:26px 0 8px;border-bottom:2px solid var(--line)}
+.rtabs button{font:inherit;font-weight:700;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:8px 14px;color:var(--mut);cursor:pointer}
+.rtabs button.on{color:var(--ink);border-color:var(--cob)}
+.rp{display:none}.rp.on{display:block}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:12px 0}.kv dt{color:var(--mut)}.kv dd{margin:0;word-break:break-word}
+@media(max-width:520px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:0 22px}
+.vr{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+.rep{display:flex;gap:18px;align-items:center;margin:16px 0}.rep>b{font-size:56px;font-weight:800;line-height:1}.rep small{display:block;color:var(--mut)}
+.rpt{border-left:4px solid var(--line);padding:2px 0 2px 12px;margin:10px 0}.rpt p{margin:4px 0 0}
+a.go{display:inline-block;text-decoration:none}
+select{font:inherit;color:var(--ink);background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.q{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}.q span{flex:1;min-width:200px}
+section.on,.rp.on{animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glow{40%{box-shadow:0 0 0 14px rgba(18,166,121,.22)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.go,.ghost,nav button,.chips button{transition:transform .12s,background .2s,border-color .2s}
+.go:hover{transform:translateY(-2px)}
+.go:active,.ghost:active,nav button:active,.chips button:active{transform:scale(.95)}
+.busy{opacity:.85;pointer-events:none}
+.busy::before{content:'';display:inline-block;width:12px;height:12px;margin-right:8px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
+.ring.safe{animation:glow 1.3s .9s}.verdict.dangerous{animation:shake .5s .9s}
+.tile{transition:transform .15s}.tile:hover{transform:translateY(-2px)}
+.stats div,.stats4 div,.rpt,.scroll tr{animation:pop .4s both}
+.ghost.ok{border-color:var(--ok);color:var(--ok)}
+#intro{position:fixed;inset:0;z-index:99;background:var(--cob);color:#fff;display:grid;place-content:center;text-align:center;transition:transform .7s cubic-bezier(.7,0,.2,1);overflow:hidden;cursor:pointer}
+#intro.out{transform:translateY(-100%)}
+#intro::before{content:'';position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px;border-radius:50%;border:2px solid rgba(255,255,255,.5);animation:ping 1.7s .2s both}
+#intro .sh{width:84px;height:84px;margin:0 auto 18px;border-radius:22px 22px 44px 44px;background:var(--yel);animation:pop2 .6s .1s both}
+#intro b{font-size:clamp(34px,8vw,60px);font-weight:800;letter-spacing:-.03em;animation:rise .7s .4s both}
+#intro span{opacity:.85;animation:rise .7s .7s both}
+#intro .bar{width:220px;height:6px;border-radius:3px;background:rgba(255,255,255,.25);margin:26px auto 0;overflow:hidden}
+#intro .bar i{display:block;height:100%;background:var(--yel);animation:fill 1.3s .5s both ease-in-out}
+@keyframes ping{from{transform:scale(.3);opacity:1}to{transform:scale(14);opacity:0}}
+@keyframes pop2{from{transform:scale(0) rotate(-20deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes fill{from{width:0}to{width:100%}}
+header .w>*{animation:rise .7s var(--d,0s) both}
+body.first{--d:1.7s}
+.drop{display:grid;place-items:center;min-height:150px;border:3px dashed var(--line);border-radius:18px;color:var(--mut);cursor:pointer;text-align:center;padding:20px;transition:border-color .2s,background .2s}
+.drop:hover,.drop.over{border-color:var(--cob);color:var(--ink);background:var(--paper)}
+.alert{background:#ffe3e6;color:#8f1d2c;border-radius:12px;padding:12px 16px;margin-top:16px;font-weight:600;animation:shake .5s}
+@media(prefers-color-scheme:dark){.alert{background:#4a1d27;color:#ffb3bd}}
+.hops{margin:8px 0;padding-left:22px}.hops li{margin:5px 0;word-break:break-all}.hops b{display:inline-block;min-width:44px}
+.find{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}.find i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--c)}
+.mono{font:13px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;background:var(--paper);border-radius:10px;padding:10px 12px;margin:10px 0}
+.chips .clr{background:none;text-decoration:underline;color:var(--mut)}
+.graph{width:100%;max-width:640px;display:block;margin:10px auto}
+.gl{stroke:var(--line);stroke-width:2;stroke-dasharray:220;stroke-dashoffset:220;animation:draw .8s .1s forwards}
+.gn,.gc{fill:var(--panel);stroke:var(--cob);stroke-width:2;animation:pop .5s .6s both}.gc{fill:var(--cob)}
+.gt{fill:var(--ink);font:600 13px system-ui,sans-serif}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.gl{stroke-dashoffset:0}}
+.lock{position:relative}.lock .fm{filter:blur(2px);opacity:.45;pointer-events:none;user-select:none}
+.lock .lk{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;gap:8px;padding:10px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pills button{font:inherit;font-weight:700;color:var(--ink);background:var(--paper);border:0;border-radius:99px;padding:8px 16px;cursor:pointer;transition:background .2s}
+.pills button.on{background:var(--cob);color:#fff}
+.omni{display:flex;gap:8px;max-width:660px;margin:0 0 8px;background:#fff;border-radius:16px;padding:6px;box-shadow:0 10px 34px rgba(0,0,0,.22)}
+.omni input{flex:1;min-width:0;border:0;background:transparent;color:#101528;font-size:18px;padding:10px 12px}
+.omni input:focus{outline:none}
+.omni .kd{align-self:center;color:#5a6283;font-size:12px;border:1px solid #cfd5ee;border-radius:6px;padding:1px 7px}
+#oc{display:block;min-height:22px;margin-bottom:20px;font-size:14px;opacity:.92}
+.risk{display:flex;gap:18px;align-items:center;margin:10px 0 12px}.risk>b{font-size:54px;font-weight:800;line-height:1}.risk>div{flex:1}
+.meter{height:10px;border-radius:5px;background:var(--line);margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;transition:width 1s}
+.brand .lg{width:32px;height:32px;flex:none}#intro svg.sh{background:none;border-radius:0;width:96px;height:96px}
+</style>
+</head>
+<body class="first">
+<div id="intro"><svg class="sh" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffffff"/><g fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="-7" y="-15" width="14" height="30" rx="7" transform="translate(24 32) rotate(-24)" stroke="#2a3cff"/><rect x="-7" y="-15" width="14" height="30" rx="7" transform="translate(40 32) rotate(24)" stroke="#ffb800"/></g></svg><b>Vexulink</b><span>Check it before you click it.</span><div class="bar"><i></i></div></div>
+<header><div class="w">
+  <p class="brand"><svg class="lg" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#ffffff"/><g fill="none" stroke-width="5.5" stroke-linecap="round"><rect x="-7" y="-15" width="14" height="30" rx="7" transform="translate(24 32) rotate(-24)" stroke="#2a3cff"/><rect x="-7" y="-15" width="14" height="30" rx="7" transform="translate(40 32) rotate(24)" stroke="#ffb800"/></g></svg>Vexulink</p>
+  <h1>Check it before you click it.</h1>
+  <p>Scan a link with a dozen security sources, test how tough a password is, or find attackers hiding in a log file.</p>
+  <div class="omni"><input id="om" placeholder="Search a link, domain, IP, file hash or CVE" aria-label="Search anything" autocomplete="off"><span class="kd" aria-hidden="true">/</span><button class="go" id="omGo" type="button">Search</button></div>
+  <span id="oc" aria-live="polite"></span>
+  <nav>
+    <button class="on" data-t="scan">Link scanner</button>
+    <button data-t="pw">Password checker</button>
+    <button data-t="log">Log analyzer</button>
+    <button data-t="mail">Email checker</button>
+    <button data-t="file">File checker</button>
+    <button data-t="tools">Network tools</button>
+  </nav>
+</div></header>
+<main><div class="w card">
+<section id="scan" class="on">
+  <div class="row"><input id="u" placeholder="Paste a link, like example.com/page" aria-label="URL to check"><button class="go" id="scanBtn">Check link</button></div>
+  <div class="chips" id="recent"></div>
+  <div class="chips"><span>Try:</span><button>example.com</button><button>wikipedia.org</button><button>google.com</button></div>
+  <div id="res"></div>
+</section>
+<section id="pw">
+  <div class="row"><input id="p" type="password" placeholder="Type a password to test" aria-label="Password" autocomplete="off"><button class="ghost" id="eye" type="button">Show</button></div>
+  <p class="hint">Runs in your browser. The password is never sent anywhere. The breach check sends only the first 5 characters of its hash.</p>
+  <div id="pwres"></div>
+</section>
+<section id="log">
+  <textarea id="lg" placeholder="Paste server or login log lines here" aria-label="Log text"></textarea>
+  <div class="row" style="margin-top:10px"><input type="file" id="lf" aria-label="Upload a log file"><button class="ghost" id="sample" type="button">Try a sample log</button><button class="go" id="logBtn">Analyze log</button></div>
+  <div id="logres"></div>
+</section>
+<section id="mail">
+  <textarea id="mt" placeholder="Paste the full email headers (and body if you can)" aria-label="Email headers"></textarea>
+  <div class="row" style="margin-top:10px"><button class="go" id="mailBtn">Check email</button></div>
+  <p class="hint">Runs in your browser. Nothing you paste is sent anywhere.</p>
+  <div id="mres"></div>
+</section>
+<section id="file">
+  <label class="drop" id="fz">Drop a file here or click to choose<input type="file" id="ff" hidden></label>
+  <p class="hint">The file never leaves your device. Only its fingerprint (a SHA-256 hash) is looked up.</p>
+  <div id="fres"></div>
+</section>
+<section id="tools">
+  <div class="pills" id="tpills"><button class="on" data-k="ip">IP lookup</button><button data-k="dns">DNS and email security</button><button data-k="hdr">Header grader</button><button data-k="cve">CVE lookup</button><button data-k="enc">Encoder</button><button data-k="ioc">IOC extractor</button></div>
+  <div class="row" id="trow" style="margin-top:14px"><input id="tv" placeholder="IP address, like 8.8.8.8" aria-label="Tool input"><button class="go" id="tgo">Run</button></div>
+  <div id="tres"></div>
+</section>
+</div></main>
+
+<script>
+const API="https://vexulink.testyourpc.workers.dev"; // paste your deployed Worker address here, with no slash at the end
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button,section').forEach(e=>e.classList.remove('on'));
+  b.classList.add('on');$('#'+b.dataset.t).classList.add('on');
+});
+
+/* ---- Link scanner ---- */
+const SRC=['VirusTotal','urlscan.io','Google Safe Browsing','URLhaus','AlienVault OTX','OpenPhish','ThreatFox','AbuseIPDB','Pulsedive','Cloudflare Security DNS','Cisco Talos'];
+async function scan(){
+  const url=$('#u').value.trim();if(!url)return;
+  const btn=$('#scanBtn');btn.classList.add('busy');btn.textContent='Checking...';
+  $('#res').innerHTML=`<div class="top"><div class="ring"><div><b class="mut">...</b><small>scanning</small></div></div><div><p class="verdict mut">Scanning...</p><span class="hint">Asking ${SRC.length} sources</span></div></div><div class="grid" style="margin-top:22px">${SRC.map((s,i)=>`<div class="tile pend" style="animation-delay:${i*60}ms"><b>${s}</b><small>Checking...</small></div>`).join('')}</div>`;
+  try{
+    /*FETCH*/
+    const r=await fetch(API+'/api/scan',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url})});
+    const d=await r.json();if(!r.ok)throw new Error(d.error||'Request failed');
+    /*END*/
+    show(d);saveRecent(url);loadExtras(d);
+  }catch(e){$('#res').innerHTML=`<p class="bad">${esc(e.message)}</p>`}finally{btn.classList.remove('busy');btn.textContent='Check link'}
+}
+const NA='<span class="mut">Not available</span>';
+const fmtB=n=>n>1e6?(n/1e6).toFixed(2)+' MB':(n/1e3).toFixed(1)+' KB';
+const dt=t=>t?new Date(t*1000).toISOString().replace('T',' ').slice(0,19)+' UTC':'';
+const kv=(k,v)=>`<dt>${k}</dt><dd>${v||NA}</dd>`;
+function show(d){window.LAST=d;
+  const v=d.overall.verdict,pct={dangerous:100,suspicious:66,safe:100,unknown:25}[v];
+  const checked=d.sources.filter(s=>['clean','suspicious','malicious'].includes(s.verdict));
+  const flags=checked.filter(s=>s.verdict!=='clean').length;
+  const o=d.details.overview||{},ps=d.details.pageStats,chips=a=>a&&a.length?`<div class="tags">${a.map(c=>`<span>${esc(c)}</span>`).join('')}</div>`:'';
+  const stat=(l,x)=>`<div><b${typeof x==='number'?` data-n="${x}"`:''}>${x==null||x===''?'-':x}</b><small>${l}</small></div>`;
+  const stats=ps?`<div class="stats4">${stat('Network requests',ps.requests)}${stat('Secure (HTTPS)',ps.https!=null?ps.https+'%':null)}${stat('Domains',ps.domains)}${stat('IP addresses',ps.ips)}${stat('IPv6',ps.ipv6!=null?ps.ipv6+'%':null)}${stat('Countries',ps.countries)}${stat('Page size',ps.bytes?fmtB(ps.bytes):null)}${stat('Cookies',ps.cookies)}</div>`:'<p class="hint">Page stats need a public urlscan.io scan of this site.</p>';
+  const overview=`<dl class="kv">${kv('Verdict',flags?`${flags} of ${checked.length} sources flagged this link`:'No source flagged this link')}${kv('Final address',o.finalUrl&&esc(o.finalUrl))}${kv('Domain',esc(d.host))}${kv('Domain age','<span id="age" class="mut">Checking...</span>')}${kv('Server IP',d.details.ip&&esc(d.details.ip))}${kv('Status code',o.status)}${kv('Categories',chips(d.categories))}${kv('Tags',chips(o.tags))}</dl>`;
+  const vc=Object.entries(o.vendorCats||{});
+  const flagged=d.flagged.length?`<h3>Flagged by ${d.flagged.length} vendors</h3><p class="hint">${d.flagged.map(esc).join(' &middot; ')}</p>`:'';
+  const V=d.details.vendors||[],isF=c=>c==='malicious'||c==='suspicious',isC=c=>c==='harmless';
+  const vr=x=>`<div class="vr"><span>${esc(x[0])}</span><b class="${isF(x[1])?'malicious':isC(x[1])?'clean':'mut'}">${isF(x[1])?esc(x[2]||x[1]):isC(x[1])?'Clean':'Unrated'}</b></div>`;
+  const vendors=V.length?`<h3>Security vendors' analysis (${V.length})</h3><div class="vgrid">${[...V.filter(x=>isF(x[1])),...V.filter(x=>isC(x[1])),...V.filter(x=>!isF(x[1])&&!isC(x[1]))].map(vr).join('')}</div>`:'';
+  const tiles=d.sources.map((s,i)=>`<div class="tile ${s.verdict}" style="animation-delay:${i*90}ms"><b>${esc(s.source)}</b><span class="${s.verdict}">${esc(s.verdict)}</span><small>${esc(s.detail||'')} ${s.link?`<a href="${esc(s.link)}" target="_blank" rel="noopener">Open</a>`:''}</small></div>`).join('');
+  $('#res').innerHTML=`<div class="top"><div class="ring ${v}"><div><b class="${v}" data-n="${flags}">${flags}</b><small>of ${checked.length} sources</small></div></div>
+    <div><p class="verdict ${v}">${esc(d.overall.label)}</p><span class="hint">${esc(d.host)}${d.total?` &middot; ${d.total} vendors via VirusTotal`:''}</span></div></div>
+    <div id="warn"></div><div class="rtabs"><button class="on" data-r="r1">Summary</button><button data-r="r2">Detection</button><button data-r="r3">Details</button><button data-r="r4">Community</button></div>
+    <div class="rp on" id="r1"><div id="risk"></div><h3>Page stats</h3>${stats}<h3>Overview</h3>${overview}</div>
+    <div class="rp" id="r2"><h3>Other sources</h3><div class="grid">${tiles}</div>${vendors}</div>
+    <div class="rp" id="r3"><h3>Category by vendor</h3>${vc.length?`<table>${vc.map(([k,x])=>`<tr><td>${esc(k)}</td><td>${esc(x)}</td></tr>`).join('')}</table>`:'<p class="hint">Not available</p>'}
+      <h3>History</h3><dl class="kv">${kv('First submitted',dt(o.first))}${kv('Last submitted',dt(o.last))}${kv('Last analyzed',dt(o.analyzed))}</dl>
+      <h3>Redirect path</h3><div id="redir" class="hint">Checking...</div><h3>Certificate</h3><div id="cert" class="hint">Checking...</div><h3>Web technologies</h3>${chips(d.details.tech)||'<p class="hint">Not available</p>'}<div id="rel"></div></div>
+    <div class="rp" id="r4"></div>
+    <div class="bar2"><span class="hint">"No threats found" does not guarantee a site is safe.</span><span><button class="ghost" id="dl" type="button">Download JSON</button> <button class="ghost" id="cp" type="button">Copy report</button></span></div>`;
+  document.querySelectorAll('#res [data-n]').forEach(count);
+  document.querySelectorAll('.rtabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.rtabs button,.rp').forEach(e=>e.classList.remove('on'));b.classList.add('on');$('#'+b.dataset.r).classList.add('on');if(b.dataset.r==='r4')loadCommunity(d.host);if(b.dataset.r==='r3')loadRelations(d)});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>$('#res .ring').style.setProperty('--p',pct+'%')));
+  $('#cp').onclick=async()=>{
+    const t=`${d.host}: ${d.overall.label}\n`+d.sources.map(s=>`- ${s.source}: ${s.verdict}. ${s.detail||''}`).join('\n');
+    try{await navigator.clipboard.writeText(t);$('#cp').textContent='Copied';$('#cp').classList.add('ok')}catch{$('#cp').textContent='Copy failed'}
+  };
+}
+$('#scanBtn').onclick=scan;$('#u').onkeydown=e=>{if(e.key==='Enter')scan()};
+
+/* ---- Password checker ---- */
+const COMMON=['password','123456','qwerty','letmein','admin','welcome','iloveyou','monkey','dragon','abc123','football','login'];
+let pwTimer;
+$('#p').oninput=()=>{clearTimeout(pwTimer);pwTimer=setTimeout(checkPw,250)};
+async function checkPw(){
+  const p=$('#p').value;if(!p){$('#pwres').innerHTML='';return}
+  let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/\d/.test(p))pool+=10;if(/[^A-Za-z0-9]/.test(p))pool+=33;
+  let bits=p.length*Math.log2(pool||1);const tips=[];
+  if(COMMON.some(c=>p.toLowerCase().includes(c))){bits=Math.min(bits,20);tips.push('Contains a very common password or word.')}
+  if(/(.)\1{2,}/.test(p)){bits*=.8;tips.push('Repeats the same character.')}
+  if(/(012|123|234|345|456|567|678|789|abc|bcd|cde|def)/i.test(p)){bits*=.85;tips.push('Contains an easy sequence.')}
+  if(p.length<12)tips.push('Use at least 12 characters. Length matters most.');
+  const secs=Math.pow(2,bits)/1e10/2;
+  const t=secs<1?'instantly':secs<60?Math.round(secs)+' seconds':secs<3600?Math.round(secs/60)+' minutes':secs<86400?Math.round(secs/3600)+' hours':secs<3.15e7?Math.round(secs/86400)+' days':secs<3.15e9?Math.round(secs/3.15e7)+' years':'centuries';
+  const n=bits<28?1:bits<40?2:bits<60?3:bits<80?4:5;
+  const L=['','Very weak','Weak','Fair','Strong','Very strong'][n],cls=n<=2?'bad':n==3?'warn':'good';
+  $('#pwres').innerHTML=`<p class="verdict ${cls}" style="margin-top:22px">${L}</p>
+    <div class="segs">${[1,2,3,4,5].map(i=>`<i style="${i<=n?`background:var(--${cls=='bad'?'bad':cls=='warn'?'warn':'ok'})`:''}"></i>`).join('')}</div>
+    <p class="hint">About ${Math.round(bits)} bits. An attacker guessing 10 billion times a second would need roughly ${t}.</p>
+    <ul>${tips.map(x=>`<li>${x}</li>`).join('')}</ul><p id="breach" class="mut"><b>Checking known breaches...</b></p>`;
+  try{
+    const h=[...new Uint8Array(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(p)))].map(b=>b.toString(16).padStart(2,'0')).join('').toUpperCase();
+    const txt=await(await fetch('https://api.pwnedpasswords.com/range/'+h.slice(0,5))).text();
+    const m=txt.split('\n').find(l=>l.startsWith(h.slice(5)));
+    if($('#p').value!==p)return;
+    $('#breach').className=m?'bad':'good';
+    $('#breach').innerHTML='<b>'+(m?`Found in ${Number(m.split(':')[1]).toLocaleString()} known data breaches. Do not use this password.`:'Not found in known data breaches.')+'</b>';
+  }catch{$('#breach').textContent='Could not reach the breach database.'}
+}
+
+/* ---- Log analyzer ---- */
+$('#lf').onchange=async e=>{const f=e.target.files[0];if(f)$('#lg').value=await f.text()};
+$('#logBtn').onclick=()=>{
+  const lines=$('#lg').value.split('\n').filter(l=>l.trim());
+  if(!lines.length){$('#logres').innerHTML='<p class="bad">Paste or upload some log lines first.</p>';return}
+  const ipRe=/\b(?:\d{1,3}\.){3}\d{1,3}\b/;
+  const fail=/failed password|authentication failure|invalid user|login failed|failed login|\s401\s|\s403\s/i;
+  const attacks=[[/union\s+select|or\s+1=1|sleep\(/i,'SQL injection attempt'],[/\.\.\//,'Path traversal'],[/<script|onerror=/i,'Script injection (XSS)'],[/wp-login|\/\.env|phpmyadmin|\/admin/i,'Probing admin or config pages']];
+  const ips={};
+  lines.forEach(l=>{
+    const m=l.match(ipRe);if(!m)return;
+    const o=ips[m[0]]??={hits:0,fails:0,att:new Set()};
+    o.hits++;if(fail.test(l))o.fails++;
+    attacks.forEach(([re,n])=>re.test(l)&&o.att.add(n));
+  });
+  const list=Object.entries(ips).map(([ip,o])=>{
+    const f=[];if(o.fails>=5)f.push('Possible brute-force logins');f.push(...o.att);return{ip,...o,flags:f};
+  }).sort((a,b)=>(b.flags.length-a.flags.length)||(b.fails-a.fails)||(b.hits-a.hits)).slice(0,25);
+  const sus=list.filter(x=>x.flags.length).length;
+  $('#logres').innerHTML=`<div class="stats"><div><b>${lines.length.toLocaleString()}</b><small>log lines</small></div><div><b>${Object.keys(ips).length}</b><small>unique IP addresses</small></div><div><b class="${sus?'warn':'good'}">${sus}</b><small>suspicious</small></div></div>
+    <div class="scroll"><table><tr><th>IP address</th><th>Requests</th><th>Failed logins</th><th>Findings</th></tr>
+    ${list.map(x=>`<tr><td>${esc(x.ip)}</td><td>${x.hits}</td><td>${x.fails}</td><td>${x.flags.map(f=>`<span class="pill">${esc(f)}</span>`).join('')||'<span class="mut">None</span>'}</td></tr>`).join('')}</table></div>`;
+};
+
+document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{$('#u').value=b.textContent;scan()});
+$('#eye').onclick=()=>{const p=$('#p'),h=p.type==='password';p.type=h?'text':'password';$('#eye').textContent=h?'Hide':'Show'};
+$('#sample').onclick=()=>{
+  const bad='203.0.113.7',L=[];
+  for(let i=0;i<7;i++)L.push(`${bad} - - [11/Dec/2026:10:0${i}:01] "POST /login" 401 - failed password for admin`);
+  L.push(`${bad} - - [11/Dec/2026:10:09:12] "GET /search?q=1' union select * from users" 200`,`198.51.100.4 - - [11/Dec/2026:10:10:02] "GET /../../etc/passwd" 404`,'192.0.2.15 - - [11/Dec/2026:10:11:40] "GET /index.html" 200','192.0.2.15 - - [11/Dec/2026:10:12:03] "GET /about" 200');
+  $('#lg').value=L.join('\n');$('#logBtn').click();
+};
+const ta=$('#lg');
+ta.ondragover=e=>{e.preventDefault();ta.classList.add('drag')};
+ta.ondragleave=()=>ta.classList.remove('drag');
+ta.ondrop=async e=>{e.preventDefault();ta.classList.remove('drag');const f=e.dataTransfer.files[0];if(f)ta.value=await f.text()};
+
+const DEMO=false;
+const CR=(top!==self)?'omit':'include'; // inside Google Sites the login cookie cannot be sent, so the embed reads Community without it
+async function loadCommunity(host){
+  const el=$('#r4');el.innerHTML='<p class="hint">Loading...</p>';
+  let m={user:null},c;
+  if(DEMO){c={reputation:75,label:'Good',count:1,reports:[{type:'scam',note:'Sample report: asked for payment before showing any prices.',ts:1797025824}],mine:[]}}
+  else{try{[m,c]=await Promise.all([fetch(API+'/api/me',{credentials:CR}).then(r=>r.json()),fetch(API+'/api/community?host='+encodeURIComponent(host),{credentials:CR}).then(r=>r.json())]);if(c.error)throw 0}catch{el.innerHTML='<p class="bad">Community is not available yet.</p>';return}}
+  const tone=c.reputation>=80?'good':c.reputation>=40?'warn':'bad';
+  const dis=m.user?'':' disabled';
+  const fm=`<div class="row"><select id="rt" aria-label="Report type"${dis}>${['phishing','malware','scam','proxy or filter bypass','other'].map(t=>`<option>${t}</option>`).join('')}</select></div>
+    <textarea id="rn" maxlength="500"${dis} style="min-height:90px;margin-top:8px;font-family:inherit;font-size:15px" placeholder="What happened? (10 to 500 characters)"></textarea>
+    <div class="row" style="margin-top:8px"><button class="go" id="rs" type="button"${dis}>Send report</button><span id="rm" class="hint"></span></div>`;
+  const form=m.user?fm:`<div class="lock"><div class="fm" aria-hidden="true">${fm}</div><div class="lk"><b>Log in to report this site</b><small class="hint">Only logged-in people can send reports. A moderator reviews each one.</small>${DEMO?'<button class="go" disabled>Login works after you deploy</button>':'<a class="go" target="'+(top!==self?'_blank':'_self')+'" rel="noopener" href="'+API+'/auth/login'+(top!==self?'':'?return='+encodeURIComponent(location.href))+'">Log in with Google</a>'}</div></div>`;
+  el.innerHTML=`<div class="rep"><b class="${tone}" data-n="${c.reputation}">${c.reputation}</b><div><b>Community reputation: ${esc(c.label)}</b><small>Starts at 100. Each approved report from a different person lowers it by 25. ${c.count} approved so far.</small></div></div>
+    <h3>Approved reports</h3>${c.reports.length?c.reports.map(r=>`<div class="rpt"><span class="pill">${esc(r.type)}</span> <small>${dt(r.ts)}</small><p>${esc(r.note)}</p></div>`).join(''):'<p class="hint">No approved reports yet.</p>'}
+    ${c.mine&&c.mine.length?`<h3>Your report</h3><p class="hint">Waiting for review: ${esc(c.mine[0].note)}</p>`:''}
+    <h3>Report this website</h3>${form}<div id="adm"></div>`;
+  el.querySelectorAll('[data-n]').forEach(count);
+  if($('#rs'))$('#rs').onclick=async()=>{
+    const r=await fetch(API+'/api/report',{method:'POST',credentials:CR,headers:{'content-type':'application/json'},body:JSON.stringify({host,type:$('#rt').value,note:$('#rn').value})});
+    const j=await r.json();if(r.ok)loadCommunity(host);else $('#rm').textContent=j.error||'Could not send';
+  };
+  if(m.admin){
+    const q=await(await fetch(API+'/api/admin/pending',{credentials:CR})).json();
+    $('#adm').innerHTML=`<h3>Review queue (${q.length})</h3>${q.map((x,i)=>`<div class="q"><span><b>${esc(x.host)}</b> <span class="pill">${esc(x.type)}</span> ${esc(x.note)} <small>by ${esc(x.name)}</small></span><button class="ghost" data-i="${i}" data-a="approve">Approve</button><button class="ghost" data-i="${i}" data-a="reject">Reject</button></div>`).join('')||'<p class="hint">Nothing waiting.</p>'}`;
+    $('#adm').querySelectorAll('button').forEach(b=>b.onclick=async()=>{const x=q[b.dataset.i];await fetch(API+'/api/admin/review',{method:'POST',credentials:CR,headers:{'content-type':'application/json'},body:JSON.stringify({host:x.host,id:x.id,action:b.dataset.a})});loadCommunity(host)});
+  }
+}
+
+function count(el){const to=+el.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/700);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
+
+/* ---- Intro ---- */
+(()=>{const i=$('#intro');let seen;try{seen=sessionStorage.getItem('tc_i')}catch{}
+  if(seen||matchMedia('(prefers-reduced-motion:reduce)').matches){i.remove();document.body.classList.remove('first');return}
+  try{sessionStorage.setItem('tc_i','1')}catch{}
+  const out=()=>{i.classList.add('out');setTimeout(()=>i.remove(),800)};i.onclick=out;setTimeout(out,2100);
+})();
+
+/* ---- Recent scans ---- */
+const rk='tc_recent';
+const getR=()=>{try{return JSON.parse(localStorage.getItem(rk)||'[]')}catch{return[]}};
+function saveRecent(u){try{localStorage.setItem(rk,JSON.stringify([u,...getR().filter(x=>x!==u)].slice(0,10)))}catch{}renderRecent()}
+function renderRecent(){
+  const a=getR(),el=$('#recent');
+  el.innerHTML=a.length?`<span>Recent:</span>${a.map((x,i)=>`<button data-i="${i}">${esc(x.replace(/^https?:\/\//,'').slice(0,28))}</button>`).join('')}<button class="clr">Clear</button>`:'';
+  el.querySelectorAll('button[data-i]').forEach(b=>b.onclick=()=>{$('#u').value=getR()[b.dataset.i];scan()});
+  const c=el.querySelector('.clr');if(c)c.onclick=()=>{try{localStorage.removeItem(rk)}catch{}renderRecent()};
+}
+renderRecent();
+
+/* ---- Domain age, certificate, redirects ---- */
+async function loadExtras(d){
+  let dom,red;
+  if(DEMO){dom={created:1735689600,ageDays:345,cert:{issuer:'Sample Certificate Authority',from:1795000000,to:1802776000}};red={hops:[{url:'http://short.example/abc',status:301},{url:'https://'+d.host+'/',status:200}]}}
+  else{const post=(p,b)=>fetch(API+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json()).catch(()=>({}));
+    [dom,red]=await Promise.all([post('/api/domain',{host:d.host}),post('/api/redirects',{url:d.url})])}
+  window.EXTRA={dom,red};showRisk(d,dom,red);
+  const age=$('#age');if(!age)return;
+  if(dom.ageDays!=null){const n=dom.ageDays;age.textContent=(n<1?'less than a day':n<60?n+' days':n<730?Math.round(n/30)+' months':(n/365).toFixed(1)+' years')+' (registered '+dt(dom.created).slice(0,10)+')';
+    if(n<30){age.className='bad';$('#warn').innerHTML=`<div class="alert">This domain was registered only ${n} day${n==1?'':'s'} ago. Brand-new domains are a common sign of phishing.</div>`}}
+  else age.textContent='Not available';
+  $('#cert').innerHTML=dom.cert?`<dl class="kv">${kv('Issued by',esc(dom.cert.issuer))}${kv('Valid from',dt(dom.cert.from).slice(0,10))}${kv('Valid until',dt(dom.cert.to).slice(0,10))}</dl><small>Latest certificate found in public logs.</small>`:'Not available';
+  $('#redir').innerHTML=red.hops&&red.hops.length?`<ol class="hops">${red.hops.map(h=>`<li><b class="${h.status>=300&&h.status<400?'warn':h.status&&h.status<300?'good':'bad'}">${h.status||'error'}</b>${esc(h.url)}</li>`).join('')}</ol>${red.hops.length>2?`<p class="hint">This link passes through ${red.hops.length-1} redirects.</p>`:''}`:'Not available';
+}
+
+/* ---- Email checker ---- */
+const SHORT=/^(bit\.ly|tinyurl\.com|t\.co|goo\.gl|ow\.ly|is\.gd|buff\.ly|cutt\.ly|rebrand\.ly|shorturl\.at)$/i;
+const edom=a=>((a||'').match(/@([A-Za-z0-9.-]+\.[A-Za-z]{2,})/)||[])[1]?.toLowerCase();
+const hdr=(t,n)=>{const m=t.match(new RegExp('^'+n+':[ \\t]*(.*(?:\\r?\\n[ \\t]+.*)*)','im'));return m?m[1].replace(/\s+/g,' ').trim():''};
+$('#mailBtn').onclick=()=>{
+  const t=$('#mt').value;if(!t.trim()){$('#mres').innerHTML='<p class="bad">Paste the email headers first.</p>';return}
+  const from=hdr(t,'From'),fd=edom(from),F=[],add=(l,x)=>F.push([l,x]);
+  const auth=hdr(t,'Authentication-Results')+' '+hdr(t,'Received-SPF');
+  if(!fd)add('warn','Could not find a From address. Paste the full headers, not just the message.');
+  const rd=edom(hdr(t,'Reply-To'));if(rd&&fd&&rd!==fd)add('bad',`Replies go to ${rd}, but the email says it is from ${fd}.`);
+  const pd=edom(hdr(t,'Return-Path'));if(pd&&fd&&pd!==fd&&!pd.endsWith('.'+fd)&&!fd.endsWith('.'+pd))add('warn',`The bounce address uses ${pd}, which is different from ${fd}.`);
+  const nm=(from.match(/^"?([^"<]*)"?\s*</)||[])[1];if(nm&&fd&&/@|\.(com|net|org)\b/i.test(nm)&&!nm.toLowerCase().includes(fd))add('bad','The display name looks like an address or website that does not match the real sender.');
+  ['spf','dkim','dmarc'].forEach(k=>{const m=auth.match(new RegExp(k+'=(\\w+)','i'));if(m)/pass/i.test(m[1])?add('good',k.toUpperCase()+' passed.'):add('bad',k.toUpperCase()+' result: '+m[1]+'. The sender could not be verified.')});
+  if(!/(spf|dkim|dmarc)=/i.test(auth))add('warn','No SPF, DKIM or DMARC results found in the headers.');
+  if(/\b(urgent|immediately|verify your|account (is )?(suspended|locked)|gift card|wire transfer|password expires)\b/i.test(t))add('warn','Uses urgent or pressure language common in scams.');
+  const links=[...new Set(t.match(/https?:\/\/[^\s"'<>)]+/gi)||[])].slice(0,12);
+  links.forEach(l=>{let h='';try{h=new URL(l).hostname}catch{return}
+    if(/^\d+\.\d+\.\d+\.\d+$/.test(h))add('bad','Link goes to a raw IP address: '+h);
+    else if(/xn--/.test(h))add('bad','Link uses a look-alike (punycode) domain: '+h);
+    else if(SHORT.test(h))add('warn','Link hides its destination behind a short link: '+h);
+    else if(fd&&!h.endsWith(fd)&&!fd.endsWith(h))add('warn',`Link goes to ${h}, which is not the sender's domain.`)});
+  const b=F.filter(x=>x[0]==='bad').length,w=F.filter(x=>x[0]==='warn').length;
+  const v=b>=2||(b&&w>=2)?['dangerous','Likely phishing']:b||w>=3?['suspicious','Suspicious']:['safe','No major red flags'];
+  const col={bad:'var(--bad)',warn:'var(--warn)',good:'var(--ok)'};
+  $('#mres').innerHTML=`<p class="verdict ${v[0]}" style="margin-top:22px">${v[1]}</p><small class="hint">From: ${esc(from||'unknown')}</small>
+    <h3>What we found</h3>${F.map(x=>`<div class="find" style="--c:${col[x[0]]}"><i></i><span>${esc(x[1])}</span></div>`).join('')}
+    ${links.length?`<h3>Links in the email (${links.length})</h3>${links.map((l,i)=>`<div class="q"><span class="mono" style="margin:0">${esc(l)}</span><button class="ghost" data-l="${i}">Scan</button></div>`).join('')}`:''}
+    <p class="hint">No red flags does not guarantee an email is safe. When unsure, go to the company's site yourself instead of using the email's links.</p>`;
+  $('#mres').querySelectorAll('button[data-l]').forEach(x=>x.onclick=()=>{document.querySelector('nav button[data-t=scan]').click();$('#u').value=links[x.dataset.l];scan()});
+};
+
+/* ---- File hash checker ---- */
+async function hashFile(f){
+  if(f.size>300e6){$('#fres').innerHTML='<p class="bad">That file is over 300 MB. Pick a smaller one.</p>';return}
+  $('#fres').innerHTML='<p class="hint">Calculating the hash on your device...</p>';
+  const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',await f.arrayBuffer()))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  let r;
+  if(DEMO)r={found:false};
+  else try{r=await(await fetch(API+'/api/hash',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({hash:h})})).json()}catch{r={error:'Could not reach the lookup service.'}}
+  let res;
+  if(r.error)res=`<p class="bad">${esc(r.error)}</p>`;
+  else if(!r.found)res=`<p class="verdict unknown">Never seen before</p><p class="hint">VirusTotal has no record of this exact file. That is not proof it is safe, only that nobody has scanned it.</p>`;
+  else{const m=r.stats.malicious||0,v=m>=3?['dangerous','Dangerous']:m||r.stats.suspicious?['suspicious','Suspicious']:['safe','No threats found'];
+    res=`<p class="verdict ${v[0]}">${v[1]}</p><p class="hint">${m+(r.stats.suspicious||0)} of ${r.total} vendors flagged this file${r.type?' &middot; '+esc(r.type):''}</p>${r.flagged.length?`<p class="hint">${r.flagged.map(esc).join(' &middot; ')}</p>`:''}<a href="${esc(r.link)}" target="_blank" rel="noopener">Open full report</a>`}
+  $('#fres').innerHTML=`<div class="box" style="margin-top:20px"><b>${esc(f.name)}</b> <small class="hint">${fmtB(f.size)}</small><div class="mono">${h}</div>${res}</div>`;
+}
+$('#ff').onchange=e=>e.target.files[0]&&hashFile(e.target.files[0]);
+['dragover','dragleave','drop'].forEach(ev=>$('#fz').addEventListener(ev,e=>{e.preventDefault();$('#fz').classList.toggle('over',ev==='dragover');if(ev==='drop'&&e.dataTransfer.files[0])hashFile(e.dataTransfer.files[0])}));
+
+/* ---- Relations (Details tab) ---- */
+async function loadRelations(d){
+  const el=$('#rel');if(!el||el.dataset.l)return;el.dataset.l=1;
+  el.innerHTML='<p class="hint">Loading relations...</p>';
+  let r;
+  if(DEMO){const S=(n,f)=>Array.from({length:n},(_,i)=>f(i));
+    r={resolutions:{count:200,items:S(4,i=>({date:1797000000-i*777600,ip:'203.0.113.'+(10+i),mal:0,total:92}))},
+    subdomains:{count:70,items:S(4,i=>({name:['app','mail','cdn','api'][i]+'.'+d.host,mal:0,total:92}))},
+    communicating_files:{count:160,items:S(4,i=>({date:1750000000+i*5e6,mal:[17,14,26,56][i],total:61,type:i==3?'Win32 EXE':'PDF',name:'sample-file-'+(i+1)+(i==3?'.exe':'.pdf'),id:'a'.repeat(64)}))},
+    referrer_files:{count:200,items:S(3,i=>({date:1790000000+i*86400,mal:1,total:60,type:'Android',name:'',id:'b'.repeat(64)}))},
+    historical_whois:{count:28,items:S(3,i=>({date:1790000000-i*3e7,registrar:'Sample Registrar Ltd',country:'US'}))},
+    historical_ssl_certificates:{count:13,items:S(3,i=>({date:1788000000-i*1e7,subject:'*.'+d.host,issuer:'Sample CA',id:'c'.repeat(40)}))}}}
+  else{try{r=await fetch(API+'/api/relations',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({host:d.host})}).then(x=>x.json())}catch{r={}}}
+  if(r.error||!r.resolutions){el.innerHTML=`<p class="hint">${esc(r.error||'Relations are not available right now.')}</p>`;el.dataset.l='';return}
+  const n=k=>r[k].count,gn=(k,l,x,y,left)=>`<circle cx="${x}" cy="${y}" r="16" class="gn"/><text x="${x+(left?-26:26)}" y="${y+5}" text-anchor="${left?'end':'start'}" class="gt">${n(k)}${n(k)>=10?'+':''} ${l}</text>`;
+  const P=[['communicating_files','communicating files',150,40,1],['referrer_files','referrer files',450,40,0],['subdomains','subdomains',150,180,1],['resolutions','resolutions',450,180,0]];
+  const graph=`<svg viewBox="0 0 600 220" class="graph" role="img" aria-label="Relations summary">${P.map(p=>`<line x1="300" y1="110" x2="${p[2]}" y2="${p[3]}" class="gl"/>`).join('')}<circle cx="300" cy="110" r="24" class="gc"/><text x="300" y="115" text-anchor="middle" class="gt" style="fill:#fff;font-size:11px">WWW</text>${P.map(p=>gn(...p)).join('')}</svg>`;
+  const D=x=>esc(dt(x).slice(0,10)||'-'),det=(m,t)=>`<b class="${m?'malicious':'clean'}">${m} / ${t}</b>`,sh=(x)=>esc((x||'').slice(0,16))+'...';
+  const tbl=(t,k,h,f)=>`<h3>${t} (${n(k)})</h3>${r[k].items.length?`<div class="scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${r[k].items.map(i=>`<tr>${f(i).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p class="hint">None found</p>'}`;
+  const fl=i=>[D(i.date),det(i.mal,i.total),esc(i.type||'-'),esc(i.name)||sh(i.id)];
+  el.innerHTML=`<h3>Graph summary</h3>${graph}
+    ${tbl('Passive DNS','resolutions',['Date resolved','Detections','IP address'],i=>[D(i.date),det(i.mal,i.total),esc(i.ip)])}
+    ${tbl('Subdomains','subdomains',['Subdomain','Detections'],i=>[esc(i.name),det(i.mal,i.total)])}
+    ${tbl('Communicating files','communicating_files',['Scanned','Detections','Type','Name'],fl)}
+    ${tbl('Files referring','referrer_files',['Scanned','Detections','Type','Name'],fl)}
+    ${tbl('Historical whois','historical_whois',['Updated','Registrar','Registrant country'],i=>[D(i.date),esc(i.registrar||'-'),esc(i.country||'-')])}
+    ${tbl('Historical SSL certificates','historical_ssl_certificates',['First seen','Subject','Issuer','Thumbprint'],i=>[D(i.date),esc(i.subject||'-'),esc(i.issuer||'-'),sh(i.id)])}`;
+}
+
+/* ---- More tools ---- */
+let tk='ip';
+const TP={ip:'IP address, like 8.8.8.8',dns:'Domain, like example.com',hdr:'Website, like example.com',cve:'CVE ID or keyword, like CVE-2024-3094',enc:'Text to encode, decode or hash'};
+const api=(p,b)=>fetch(API+p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+document.querySelectorAll('#tpills button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tpills button').forEach(x=>x.classList.remove('on'));b.classList.add('on');tk=b.dataset.k;$('#tv').placeholder=TP[tk]||'';$('#tres').innerHTML='';$('#trow').style.display=tk==='ioc'?'none':'flex';if(tk==='ioc')showIoc()});
+const tg=a=>a&&a.length?`<div class="tags">${a.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'';
+const ln=(ok,x)=>`<div class="find" style="--c:var(--${ok?'ok':'bad'})"><i></i><span>${x}</span></div>`;
+const b64e=s=>btoa(String.fromCharCode(...new TextEncoder().encode(s)));
+const b64d=s=>{try{return new TextDecoder().decode(Uint8Array.from(atob(s.trim()),c=>c.charCodeAt(0)))}catch{return 'Not valid Base64'}};
+const rot13=s=>s.replace(/[a-z]/gi,c=>String.fromCharCode((c<='Z'?90:122)>=(c=c.charCodeAt(0)+13)?c:c-26));
+const TOOLS={
+  ip:async v=>{const r=DEMO?{ports:[22,80,443],vulns:['CVE-2021-0000'],hostnames:['host.example'],tags:['cloud'],abuse:{score:4,reports:2,country:'US',isp:'Sample ISP'}}:await api('/api/ip',{ip:v});
+    if(r.error)throw new Error(r.error);
+    if(r.none)return '<p class="hint">Nothing known about this address. That usually means no open services are exposed.</p>';
+    return `<dl class="kv">${kv('Open ports',tg(r.ports))}${kv('Known vulnerabilities',tg(r.vulns))}${kv('Hostnames',tg(r.hostnames))}${kv('Tags',tg(r.tags))}${r.abuse?kv('Abuse score',`<b class="${r.abuse.score>=50?'bad':r.abuse.score>=10?'warn':'good'}">${r.abuse.score}/100</b> (${r.abuse.reports} reports, ${esc(r.abuse.country||'?')}, ${esc(r.abuse.isp||'')})`):''}</dl>`},
+  dns:async v=>{const d=v.replace(/^https?:\/\//,'').split('/')[0].toLowerCase();
+    const D={A:['203.0.113.10'],AAAA:[],MX:['10 mail.'+d+'.'],NS:['ns1.example.net.'],TXT:['"v=spf1 include:_spf.example.net ~all"'],_dmarc:['"v=DMARC1; p=none"']};
+    const q=async(n,t,k)=>DEMO?D[k||t]:((await(await fetch(`https://cloudflare-dns.com/dns-query?name=${n}&type=${t}`,{headers:{accept:'application/dns-json'}})).json()).Answer||[]).map(a=>a.data);
+    const T=['A','AAAA','MX','NS','TXT'],res=await Promise.all([...T.map(t=>q(d,t)),q('_dmarc.'+d,'TXT','_dmarc')]);
+    const spf=res[4].find(x=>/v=spf1/i.test(x)),dm=res[5].find(x=>/v=DMARC1/i.test(x));
+    return `<h3>Email security</h3>${ln(!!spf,spf?'SPF record found.':'No SPF record. Anyone can pretend to send email from this domain.')}${ln(!!dm,dm?'DMARC record found: '+esc(dm.replace(/"/g,'')):'No DMARC record. Spoofed emails are not blocked.')}
+    <h3>Records</h3><div class="scroll"><table>${T.map((t,i)=>res[i].map(x=>`<tr><td>${t}</td><td style="word-break:break-all">${esc(String(x).replace(/"/g,''))}</td></tr>`).join('')).join('')||'<tr><td>No records found</td></tr>'}</table></div>`},
+  hdr:async v=>{const r=DEMO?{score:75,grade:'B',status:200,finalUrl:'https://'+v,checks:[{name:'HTTPS enforced (HSTS)',pass:true,detail:'max-age=31536000'},{name:'Content Security Policy',pass:false,detail:'Missing'},{name:'No content sniffing',pass:true,detail:'nosniff'}]}:await api('/api/headers',{url:v});
+    if(r.error)throw new Error(r.error);
+    return `<div class="top"><div class="ring ${r.score>=75?'safe':r.score>=50?'suspicious':'dangerous'}" style="--p:${r.score}%"><div><b data-n="${r.score}">${r.score}</b><small>out of 100</small></div></div><div><p class="verdict">Grade ${r.grade}</p><span class="hint">${esc(r.finalUrl)} &middot; status ${r.status}</span></div></div><h3>Checks</h3>${r.checks.map(c=>`<div class="find" style="--c:var(--${c.pass?'ok':'bad'})"><i></i><span><b>${esc(c.name)}</b> <small class="hint">${esc(c.detail)}</small></span></div>`).join('')}`},
+  cve:async v=>{const r=DEMO?{items:[{id:'CVE-2024-3094',date:'2024-03-29',score:10,severity:'CRITICAL',desc:'Sample description of a vulnerability.'}]}:await api('/api/cve',{q:v});
+    if(r.error)throw new Error(r.error);
+    return r.items.length?r.items.map(c=>`<div class="rpt"><b>${esc(c.id)}</b> <span class="pill">${esc(c.severity||'unrated')}${c.score!=null?' '+c.score:''}</span> <small>${esc((c.date||'').slice(0,10))}</small><p>${esc(c.desc)}</p><a href="https://nvd.nist.gov/vuln/detail/${esc(c.id)}" target="_blank" rel="noopener">NVD page</a></div>`).join(''):'<p class="hint">No matches.</p>'},
+  enc:async v=>{const hex=[...new TextEncoder().encode(v)].map(b=>b.toString(16).padStart(2,'0')).join(' ');
+    const sha=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+    let ud;try{ud=decodeURIComponent(v)}catch{ud='Not valid URL encoding'}
+    const rows=[['Base64 encoded',b64e(v)],['Base64 decoded',b64d(v)],['URL encoded',encodeURIComponent(v)],['URL decoded',ud],['Hex',hex],['ROT13',rot13(v)],['SHA-256',sha]];
+    return `<div class="scroll"><table>${rows.map(r=>`<tr><td>${r[0]}</td><td style="word-break:break-all">${esc(r[1])}</td></tr>`).join('')}</table></div>`}
+};
+async function runTool(){
+  const v=$('#tv').value.trim();if(!v&&tk!=='enc')return;
+  $('#tres').innerHTML='<p class="hint">Working...</p>';
+  try{$('#tres').innerHTML=await TOOLS[tk]($('#tv').value);$('#tres').querySelectorAll('[data-n]').forEach(count)}
+  catch(e){$('#tres').innerHTML=`<p class="bad">${esc(e.message||'Something went wrong')}</p>`}
+}
+$('#tgo').onclick=runTool;$('#tv').onkeydown=e=>{if(e.key==='Enter')runTool()};
+
+/* ---- Universal search ---- */
+function kind(v){
+  v=v.trim().replace(/hxxp/i,'http').replace(/\[\.\]|\(\.\)/g,'.');
+  if(/^CVE-\d{4}-\d{4,}$/i.test(v))return['cve','CVE ID'];
+  if(/^[a-f0-9]{64}$/i.test(v))return['hash','SHA-256 file hash'];
+  if(/^[a-f0-9]{40}$/i.test(v))return['hash','SHA-1 file hash'];
+  if(/^[a-f0-9]{32}$/i.test(v))return['hash','MD5 file hash'];
+  if(/^(\d{1,3}\.){3}\d{1,3}$/.test(v)||/^[0-9a-f]*:[0-9a-f:]+$/i.test(v))return['ip','IP address'];
+  if(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v))return['email','email address'];
+  if(/^https?:\/\/\S+$/i.test(v))return['url','link'];
+  if(/^[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(v))return['url','website'];
+  return['text','text, searching for indicators'];
+}
+const tab=t=>document.querySelector(`nav button[data-t=${t}]`).click();
+const pill=k=>document.querySelector(`#tpills button[data-k=${k}]`).click();
+function go(raw){
+  const v=raw.trim().replace(/hxxp/i,'http').replace(/\[\.\]|\(\.\)/g,'.'),k=kind(v)[0];
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(k==='url'){tab('scan');$('#u').value=v;scan()}
+  else if(k==='ip'||k==='cve'){tab('tools');pill(k);$('#tv').value=v;runTool()}
+  else if(k==='hash'){tab('file');lookupHash(v)}
+  else if(k==='email'){tab('tools');pill('dns');$('#tv').value=v.split('@')[1];runTool()}
+  else{tab('tools');pill('ioc');$('#iocIn').value=raw;extractIoc()}
+}
+const om=$('#om');
+om.oninput=()=>{const v=om.value.trim();$('#oc').textContent=v?'Detected: '+kind(v)[1]:''};
+om.onkeydown=e=>{if(e.key==='Enter'&&om.value.trim())go(om.value)};
+$('#omGo').onclick=()=>{if(om.value.trim())go(om.value)};
+document.addEventListener('keydown',e=>{const typing=/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);if((e.key==='/'&&!typing)||(e.key.toLowerCase()==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();om.focus();om.select()}});
+const hashRes=r=>{
+  if(r.error)return `<p class="bad">${esc(r.error)}</p>`;
+  if(!r.found)return '<p class="verdict unknown">Never seen before</p><p class="hint">VirusTotal has no record of this file. That is not proof it is safe, only that nobody has scanned it.</p>';
+  const m=r.stats.malicious||0,v=m>=3?['dangerous','Dangerous']:m||r.stats.suspicious?['suspicious','Suspicious']:['safe','No threats found'];
+  return `<p class="verdict ${v[0]}">${v[1]}</p><p class="hint">${m+(r.stats.suspicious||0)} of ${r.total} vendors flagged this file${r.type?' &middot; '+esc(r.type):''}</p>${r.flagged.length?`<p class="hint">${r.flagged.map(esc).join(' &middot; ')}</p>`:''}<a href="${esc(r.link)}" target="_blank" rel="noopener">Open full report</a>`;
+};
+async function lookupHash(h){
+  $('#fres').innerHTML='<p class="hint">Looking up the hash...</p>';
+  let r;if(DEMO)r={found:false};else try{r=await api('/api/hash',{hash:h})}catch{r={error:'Could not reach the lookup service.'}}
+  $('#fres').innerHTML=`<div class="box" style="margin-top:20px"><b>Hash lookup</b><div class="mono">${esc(h)}</div>${hashRes(r)}</div>`;
+}
+
+/* ---- IOC extractor ---- */
+function showIoc(){
+  $('#tres').innerHTML='<textarea id="iocIn" placeholder="Paste an email, report, log or threat feed. Defanged items like hxxp://evil[.]com work too." style="min-height:130px"></textarea><div class="row" style="margin-top:8px"><button class="go" id="iocGo">Extract indicators</button></div><div id="iocOut"></div>';
+  $('#iocGo').onclick=extractIoc;
+}
+function extractIoc(){
+  const t=$('#iocIn').value.replace(/hxxp/gi,'http').replace(/\[\.\]|\(\.\)|\[dot\]/gi,'.').replace(/\[:\]/g,':').replace(/\[@\]|\[at\]/gi,'@');
+  const u=a=>[...new Set(a)],m=(re,f=x=>x)=>u((t.match(re)||[]).map(f));
+  const G={'Links':m(/https?:\/\/[^\s"'<>)\]]+/gi),'IP addresses':m(/\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b/g),'File hashes':m(/\b(?:[a-f0-9]{64}|[a-f0-9]{40}|[a-f0-9]{32})\b/gi),'CVE IDs':m(/CVE-\d{4}-\d{4,}/gi,x=>x.toUpperCase()),'Emails':m(/[\w.+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g),'Domains':m(/\b(?:[a-z0-9-]+\.)+(?:com|net|org|io|co|xyz|top|ru|cn|info|biz|dev|app|gov|edu|us|uk|de|me|cc|tk|click|site|online)\b/gi,x=>x.toLowerCase())};
+  const seen=(G.Links.join(' ')+' '+G.Emails.join(' ')).toLowerCase();
+  G.Domains=G.Domains.filter(d=>!seen.includes(d));
+  const total=Object.values(G).reduce((n,a)=>n+a.length,0),all=Object.values(G).flat();
+  $('#iocOut').innerHTML=total?`<p class="hint">${total} indicators found. Defanged text was cleaned up first.</p>`+Object.entries(G).filter(([,a])=>a.length).map(([k,a])=>`<h3>${k} (${a.length})</h3>${a.slice(0,50).map(x=>`<div class="q"><span class="mono" style="margin:0">${esc(x)}</span><button class="ghost" data-v="${esc(x)}">Check</button></div>`).join('')}`).join('')+'<div class="bar2"><span></span><button class="ghost" id="iocCp">Copy all</button></div>':'<p class="hint">No indicators found.</p>';
+  $('#iocOut').querySelectorAll('button[data-v]').forEach(b=>b.onclick=()=>go(b.dataset.v));
+  const c=$('#iocCp');if(c)c.onclick=async()=>{try{await navigator.clipboard.writeText(all.join('\n'));c.textContent='Copied';c.classList.add('ok')}catch{c.textContent='Copy failed'}};
+}
+
+/* ---- Risk score ---- */
+async function showRisk(d,dom,red){
+  const F=[],add=(p,x)=>{if(p)F.push([p,x])};
+  const fl=d.flagged.length;add(Math.min(45,fl*5),`${fl} security vendors flagged this link`);
+  d.sources.filter(s=>s.source!=='VirusTotal'&&s.verdict==='malicious').forEach(s=>add(20,s.source+' lists it as malicious'));
+  d.sources.filter(s=>s.source!=='VirusTotal'&&s.verdict==='suspicious').forEach(s=>add(8,s.source+' found it suspicious'));
+  if(dom&&dom.ageDays!=null){if(dom.ageDays<30)add(20,'The domain is under 30 days old');else if(dom.ageDays<180)add(8,'The domain is under 6 months old')}
+  const hops=red&&red.hops?red.hops.length-1:0;if(hops>=3)add(10,`It passes through ${hops} redirects`);
+  try{const o=d.details.overview||{};if(o.finalUrl&&new URL(o.finalUrl).hostname.replace(/^www\./,'')!==d.host.replace(/^www\./,''))add(8,'It ends up on a different website than the one you entered')}catch{}
+  let com=null;if(DEMO)com={reputation:75};else try{com=await fetch(API+'/api/community?host='+encodeURIComponent(d.host)).then(r=>r.json())}catch{}
+  if(com&&com.reputation<100)add(Math.round((100-com.reputation)*.3),`Community reports lowered its reputation to ${com.reputation}`);
+  const score=Math.min(100,F.reduce((n,x)=>n+x[0],0)),L=score<15?['Low','good','ok']:score<40?['Medium','warn','warn']:score<70?['High','bad','bad']:['Critical','bad','bad'];
+  const el=$('#risk');if(!el)return;
+  el.innerHTML=`<h3>Risk score</h3><div class="risk"><b class="${L[1]}" data-n="${score}">${score}</b><div><b class="${L[1]}">${L[0]} risk</b><div class="meter"><i style="width:0;background:var(--${L[2]})"></i></div></div></div>${F.length?F.map(x=>`<div class="find" style="--c:var(--bad)"><i></i><span>+${x[0]} ${esc(x[1])}</span></div>`).join(''):'<p class="hint">No risk signals found.</p>'}`;
+  el.querySelectorAll('[data-n]').forEach(count);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const i=el.querySelector('.meter i');if(i)i.style.width=score+'%'}));
+}
+document.addEventListener('click',e=>{
+  if(e.target.id!=='dl'||!window.LAST)return;
+  const b=new Blob([JSON.stringify({...window.LAST,extra:window.EXTRA||null},null,2)],{type:'application/json'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(b);a.download=window.LAST.host+'-report.json';a.click();
+});
+</script>
+</body>
+</html>
