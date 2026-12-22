@@ -4,4 +4,18 @@
 <img width="453" height="323" alt="Screenshot 2026-12-22 161354" src="https://github.com/user-attachments/assets/26d50ef8-0169-41f6-ac2d-164025722693" />
 <img width="153" height="137" alt="Screenshot 2026-12-22 161332" src="https://github.com/user-attachments/assets/c0932103-e39c-4ad1-8daf-df04e67e43be" />
 <img width="482" height="251" alt="Screenshot 2026-12-22 161320" src="https://github.com/user-attachments/assets/bf218bd6-7945-4eef-bdc6-b2d696e492aa" />
-A security checker website built with HTML, JavaScript and a Cloudflare Worker API. Includes a link scanner and tools for checking passwords, logs, emails, files and networks.
+# Vexulink
+
+A security checker website backed by a Cloudflare Worker API.
+
+**Website**:https://sites.google.com/view/vexulink | https://vexulink.testyourpc.workers.dev
+
+## Features
+- Link scanner
+- Password, log, email, file and network tools
+
+## Built with
+HTML, JavaScript and Cloudflare Workers
+
+## What I learned
+I learned about DNS, IP addresses, and API keys from different vendors.
